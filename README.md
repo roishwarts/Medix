@@ -50,6 +50,8 @@ Hebrew-only, RTL. Stack: Next.js (App Router) + Supabase (Auth, Postgres + RLS, 
    40. `patch-social-links.sql` — social media links (Facebook, Instagram, YouTube) shown to patients, one set per clinic.
    41. `patch-feature-flags.sql` — per-clinic on/off switches for the PROMS questionnaires and the red-flags list (a platform admin flips them on the clinic's admin page). Both default to on.
 
+   42. `patch-keepalive.sql` — one row that `/api/keepalive` updates every day (Vercel cron, see `vercel.json`), so a free Supabase project never looks idle and is not paused. Also set `CRON_SECRET` in Vercel (any long random string) so only Vercel can call that route.
+
    Once every patch above is applied, run `patch-performance.sql` **last** — it adds indexes on every foreign key, rewrites every RLS policy to evaluate its function calls once per query instead of once per row, and schedules cleanup of two log tables (requires the `pg_cron` extension — enable it in Dashboard → Database → Extensions if it isn't already).
 
    Adding a new patch later? Give it its own `insert into _migrations (name) values ('patch-your-new-file.sql') on conflict (name) do nothing;` at the end, matching every patch above.

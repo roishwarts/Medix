@@ -30,7 +30,7 @@ export async function proxy(request: NextRequest) {
   const signedIn = !!data?.claims?.sub;
   const isLogin = request.nextUrl.pathname.startsWith("/login");
   const path = request.nextUrl.pathname;
-  const isPublic = isLogin || path.startsWith("/invite/") || path.startsWith("/join/") || path.startsWith("/reset/") || path.startsWith("/forgot") || path.startsWith("/accessibility") || path.startsWith("/privacy");
+  const isPublic = isLogin || path.startsWith("/invite/") || path.startsWith("/join/") || path.startsWith("/reset/") || path.startsWith("/forgot") || path.startsWith("/accessibility") || path.startsWith("/privacy") || path === "/api/keepalive";
 
   // "View as" is read-only by default: an admin viewing a patient/staff/doctor account cannot write
   // on their behalf. Set VIEW_AS_READ_ONLY=0 in Vercel only for a deliberate, temporary exception
