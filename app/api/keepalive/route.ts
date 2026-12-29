@@ -4,7 +4,7 @@ import { createClient } from "@supabase/supabase-js";
 export const dynamic = "force-dynamic";
 
 // Keeps the Supabase project awake. Free Supabase projects are paused after a week without activity, and a paused
-// project means a site that does not load. Vercel calls this route once a day (see "crons" in vercel.json).
+// project means a site that does not load. Vercel calls this route once a week (see "crons" in vercel.json).
 // - With SUPABASE_SERVICE_ROLE_KEY it writes one row (supabase/patch-keepalive.sql) and reads it back; without the
 //   patch it still reads a table, which is activity as well.
 // - Set CRON_SECRET in Vercel to keep the route private: Vercel then sends it with each call, and any other caller gets 401.
